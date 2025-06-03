@@ -82,15 +82,7 @@ async function run() {
       }
     });
 
-    app.post("/listings", async (req, res) => {
-      try {
-        const data = req.body;
-        const result = await listingsCollection.insertOne(data);
-        res.json({ success: true, message: "Listing added", id: result.insertedId });
-      } catch (err) {
-        res.status(500).json({ success: false, message: err.message });
-      }
-    });
+   
 
     app.put("/listings/:id", async (req, res) => {
       const { id } = req.params;
