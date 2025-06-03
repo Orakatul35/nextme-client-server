@@ -92,7 +92,7 @@ async function run() {
       }
     });
 
-    app.put("", async (req, res) => {
+    app.put("/listings/:id", async (req, res) => {
       const { id } = req.params;
       if (!ObjectId.isValid(id)) {
         return res.status(400).json({ success: false, message: "Invalid ID format" });
